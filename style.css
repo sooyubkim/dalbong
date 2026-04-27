@@ -4,16 +4,65 @@
   padding: 0;
 }
 
+/* ── 테마 변수 ── */
+:root {
+  --bg:         #1a1a2e;
+  --surface:    #16213e;
+  --surface2:   #2a2a4a;
+  --text:       #eeeeee;
+  --text-muted: #aaaaaa;
+  --btn-shadow: rgba(233, 69, 96, 0.4);
+  --transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+body.light {
+  --bg:         #f0f4ff;
+  --surface:    #ffffff;
+  --surface2:   #dde4f5;
+  --text:       #1a1a2e;
+  --text-muted: #666680;
+  --btn-shadow: rgba(233, 69, 96, 0.25);
+}
+
+/* ── 기본 ── */
 body {
   min-height: 100vh;
-  background: #1a1a2e;
+  background: var(--bg);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: 'Segoe UI', sans-serif;
-  color: #eee;
+  color: var(--text);
+  transition: var(--transition);
 }
 
+/* ── 테마 토글 버튼 ── */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--surface2);
+  background: var(--surface);
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: var(--transition), transform 0.2s;
+  z-index: 100;
+}
+
+.theme-toggle:hover {
+  transform: rotate(20deg) scale(1.1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+/* ── 컨테이너 ── */
 .container {
   text-align: center;
   padding: 40px 24px;
@@ -24,19 +73,23 @@ body {
 h1 {
   font-size: 2rem;
   margin-bottom: 8px;
+  color: var(--text);
 }
 
 .subtitle {
-  color: #aaa;
+  color: var(--text-muted);
   font-size: 0.9rem;
   margin-bottom: 40px;
 }
 
+/* ── 공 영역 ── */
 .balls-wrapper {
-  background: #16213e;
+  background: var(--surface);
   border-radius: 20px;
   padding: 32px 16px;
   margin-bottom: 28px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  transition: var(--transition);
 }
 
 .balls {
@@ -62,12 +115,13 @@ h1 {
   color: #fff;
   text-shadow: 0 1px 2px rgba(0,0,0,0.4);
   box-shadow: 0 4px 8px rgba(0,0,0,0.3);
-  transition: transform 0.2s;
 }
 
 .ball.empty {
-  background: #2a2a4a;
+  background: var(--surface2);
   color: transparent;
+  box-shadow: none;
+  transition: var(--transition);
 }
 
 .ball.yellow { background: radial-gradient(circle at 35% 35%, #ffe066, #e6a800); }
@@ -88,7 +142,8 @@ h1 {
   100% { transform: scale(1); opacity: 1; }
 }
 
-button {
+/* ── 생성 버튼 ── */
+#generateBtn {
   background: linear-gradient(135deg, #e94560, #c0392b);
   color: #fff;
   border: none;
@@ -97,19 +152,20 @@ button {
   font-size: 1.1rem;
   font-weight: bold;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(233,69,96,0.4);
+  box-shadow: 0 4px 16px var(--btn-shadow);
   transition: transform 0.15s, box-shadow 0.15s;
 }
 
-button:hover {
+#generateBtn:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(233,69,96,0.5);
 }
 
-button:active {
+#generateBtn:active {
   transform: translateY(0);
 }
 
+/* ── 히스토리 ── */
 .history {
   margin-top: 36px;
   text-align: left;
@@ -117,7 +173,7 @@ button:active {
 
 .history h2 {
   font-size: 0.95rem;
-  color: #aaa;
+  color: var(--text-muted);
   margin-bottom: 12px;
   text-align: center;
 }
@@ -127,14 +183,16 @@ button:active {
   align-items: center;
   gap: 10px;
   margin-bottom: 10px;
-  background: #16213e;
+  background: var(--surface);
   border-radius: 12px;
   padding: 10px 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: var(--transition);
 }
 
 .history-index {
   font-size: 0.8rem;
-  color: #888;
+  color: var(--text-muted);
   min-width: 28px;
 }
 

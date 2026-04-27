@@ -1,5 +1,22 @@
 const history = [];
 
+// ── 테마 ──
+function applyTheme(theme) {
+  const isLight = theme === 'light';
+  document.body.classList.toggle('light', isLight);
+  document.getElementById('themeToggle').textContent = isLight ? '☀️' : '🌙';
+}
+
+function toggleTheme() {
+  const next = document.body.classList.contains('light') ? 'dark' : 'light';
+  localStorage.setItem('theme', next);
+  applyTheme(next);
+}
+
+// ── 초기화: 저장된 테마 적용 ──
+applyTheme(localStorage.getItem('theme') || 'dark');
+
+// ── 로또 로직 ──
 function getBallColor(num) {
   if (num <= 10) return 'yellow';
   if (num <= 20) return 'blue';
@@ -44,8 +61,6 @@ function addHistory(numbers) {
   if (history.length > 5) history.pop();
 
   const historyEl = document.getElementById('history');
-  if (history.length === 0) { historyEl.innerHTML = ''; return; }
-
   historyEl.innerHTML = '<h2>최근 생성 내역</h2>' +
     history.map((nums, i) => {
       const balls = nums.map(n =>
