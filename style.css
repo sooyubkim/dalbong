@@ -1,1 +1,145 @@
-/* Add styles here */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #1a1a2e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', sans-serif;
+  color: #eee;
+}
+
+.container {
+  text-align: center;
+  padding: 40px 24px;
+  width: 100%;
+  max-width: 480px;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #aaa;
+  font-size: 0.9rem;
+  margin-bottom: 40px;
+}
+
+.balls-wrapper {
+  background: #16213e;
+  border-radius: 20px;
+  padding: 32px 16px;
+  margin-bottom: 28px;
+}
+
+.balls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.balls.animate .ball {
+  animation: pop 0.4s ease;
+}
+
+.ball {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  transition: transform 0.2s;
+}
+
+.ball.empty {
+  background: #2a2a4a;
+  color: transparent;
+}
+
+.ball.yellow { background: radial-gradient(circle at 35% 35%, #ffe066, #e6a800); }
+.ball.blue   { background: radial-gradient(circle at 35% 35%, #66aaff, #1155cc); }
+.ball.red    { background: radial-gradient(circle at 35% 35%, #ff7766, #cc2200); }
+.ball.gray   { background: radial-gradient(circle at 35% 35%, #aaaaaa, #555555); }
+.ball.green  { background: radial-gradient(circle at 35% 35%, #66dd88, #228833); }
+
+.ball.small {
+  width: 38px;
+  height: 38px;
+  font-size: 0.8rem;
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.5); opacity: 0; }
+  70%  { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+button {
+  background: linear-gradient(135deg, #e94560, #c0392b);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 48px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(233,69,96,0.4);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(233,69,96,0.5);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.history {
+  margin-top: 36px;
+  text-align: left;
+}
+
+.history h2 {
+  font-size: 0.95rem;
+  color: #aaa;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.history-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  background: #16213e;
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.history-index {
+  font-size: 0.8rem;
+  color: #888;
+  min-width: 28px;
+}
+
+.history-balls {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
